@@ -3,5 +3,5 @@ export default {
   className: ".mdst-input",
   keywords: ["tick", "switch", "toggle"],
   group: "Input",
-  description: "Checkbox, and a toggle switch for checkboxes with `role=\"switch\"`. Label support, checked, and disabled states.",
+  description: "チェックボックス。ネイティブ要素そのままの見た目と、切替スイッチ風の見た目。",
 };

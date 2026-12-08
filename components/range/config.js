@@ -3,5 +3,5 @@ export default {
   className: ".mdst-input",
   keywords: ["slider"],
   group: "Input",
-  description: "Range slider styled to match the rest of the library.",
+  description: "スライダー。範囲の中から値を選ぶ入力欄。",
 };

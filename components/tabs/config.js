@@ -2,6 +2,5 @@ export default {
   title: "Tabs",
   className: ".mdst-tabs",
   keywords: ["tab panel", "tablist"],
-  description:
-    "Tabbed interface driven by `data-state`, with pills, vertical, and small variants.",
+  description: "タブ。data-state を切り替えるだけで動く、CSS だけのタブ表示。",
 };

@@ -1,0 +1,2 @@
+/* modest-ui-ja drop-in: load AFTER upstream modest-ui CSS. */
+@import "./base/ja.css";

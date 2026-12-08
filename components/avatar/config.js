@@ -2,6 +2,5 @@ export default {
   title: "Avatar",
   className: ".mdst-avatar",
   keywords: ["profile picture", "user", "initials"],
-  description:
-    "Circular or square avatar containers for user images and initials. Supports multiple sizes and grouping with overlap.",
+  description: "アバター画像。円形・角丸、サイズ違い、画像が無いときのイニシャル表示に対応。",
 };

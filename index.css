@@ -49,3 +49,6 @@
 @import "./components/tooltip/tooltip.css";
 @import "./components/typography/typography.css";
 @import "./components/utilities/utilities.css";
+
+/* Japanese layer (modest-ui-ja): scoped to :lang(ja) / .mdst-ui-ja */
+@import "./base/ja.css";

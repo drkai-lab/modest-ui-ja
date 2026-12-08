@@ -3,5 +3,5 @@ export default {
   className: ".mdst-password-input",
   keywords: ["show password", "reveal"],
   group: "Input",
-  description: "Password field with an eye toggle. The field is a real `type=\"password\"`; showing the text takes a few lines of your own JavaScript.",
+  description: "パスワード入力欄。表示・非表示の切り替え置き場を含む。",
 };

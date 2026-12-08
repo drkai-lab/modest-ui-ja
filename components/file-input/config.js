@@ -3,5 +3,5 @@ export default {
   className: ".mdst-input",
   keywords: ["upload", "attachment"],
   group: "Input",
-  description: "Native file input with a styled \"Choose file\" button. No JavaScript required.",
+  description: "ファイル選択の入力欄。選択中のファイル名の見え方まで整える。",
 };

@@ -3,5 +3,5 @@ export default {
   className: ".mdst-input",
   keywords: ["colour", "swatch"],
   group: "Input",
-  description: "Native colour input drawn as a round or square swatch.",
+  description: "色の入力欄。ネイティブのカラー入力を整えたもの。",
 };

@@ -131,7 +131,7 @@ function buildSidebar(components, pages, activeSlug) {
     .map((p) => {
       const active = p.slug === activeSlug ? " active" : "";
       const href = p.slug === "intro" ? "/" : `/${p.slug}/`;
-      const label = p.slug === "intro" ? "Introduction" : p.title;
+      const label = p.slug === "intro" ? "はじめに" : p.title;
       return `            <a href="${href}" class="sidebar-link${active}"${searchText({ title: label })}>${label}</a>`;
     })
     .join("\n");

@@ -2,6 +2,5 @@ export default {
   title: "Details",
   className: ".mdst-details",
   keywords: ["accordion", "disclosure", "collapse", "expand"],
-  description:
-    "Expandable details/accordion component with section variants.",
+  description: "開閉できる詳細表示。ネイティブの details / summary を使うので JavaScript は不要。",
 };

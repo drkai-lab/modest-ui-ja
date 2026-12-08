@@ -35,8 +35,9 @@
        you set it, e.g. --mdst-color-info: #2563eb; */
 
     /* Typography */
-    --mdst-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --mdst-font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    --mdst-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, sans-serif;
+    --mdst-font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, "BIZ UDGothic", "Noto Sans Mono CJK JP", monospace;
+    --mdst-font-serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", Georgia, serif;
     --mdst-line-height: 1.5;
 
     /* Semantic font roles — text is the reading face (prose inherits it from
@@ -4329,6 +4330,207 @@
 
   .mdst-mono {
     font-family: var(--mdst-font-mono);
+  }
+}
+
+
+/* Japanese layer (modest-ui-ja): scoped to :lang(ja) / .mdst-ui-ja */
+/* modest-ui-ja — Japanese typography and layout layer
+ *
+ * Copyright (c) 2026 AppWizz Kai (fork additions)
+ * Original modest-ui: Copyright (c) 2026 Marcus Michaels, MIT License.
+ *
+ * Everything here is scoped to Japanese content, so English (or other
+ * language) pages that also load modest-ui-ja are not changed:
+ *
+ *   1. `:lang(ja)` — set <html lang="ja"> (recommended), or lang="ja" on
+ *      any subtree, and that subtree gets the Japanese treatment.
+ *   2. `.mdst-ui-ja` — an opt-in class you can put next to `.mdst-ui`
+ *      when you cannot control the lang attribute.
+ *
+ * Wrapped in the same cascade layers as upstream, so your own unlayered
+ * CSS still always wins.
+ */
+
+@layer mdst-ui.base {
+  :root {
+    /* Japanese font stacks. Sans is the default reading/UI face on
+       Japanese pages; serif is for article / literary use. */
+    --mdst-font-sans-ja:
+      "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+      "BIZ UDPGothic", "BIZ UDゴシック",
+      "Yu Gothic Medium", "Yu Gothic", YuGothic,
+      "Noto Sans JP", "Source Han Sans JP",
+      Meiryo, "メイリオ", sans-serif;
+    --mdst-font-serif-ja:
+      "Hiragino Mincho ProN", "Hiragino Mincho Pro",
+      "Yu Mincho", YuMincho, "YuMincho",
+      "Noto Serif JP", "Source Han Serif JP",
+      "BIZ UDPMincho", serif;
+    --mdst-font-mono-ja:
+      "BIZ UDGothic", "Noto Sans Mono CJK JP",
+      ui-monospace, "SF Mono", Consolas, Menlo, monospace;
+
+    /* Japanese prose needs more air than Latin prose at the same size. */
+    --mdst-line-height-ja: 1.8;
+    --mdst-line-height-heading-ja: 1.5;
+    --mdst-letter-spacing-ja: 0.02em;
+  }
+}
+
+@layer mdst-ui.components {
+  /* ---- Base: applied to a whole Japanese container -------------------- */
+  :where(.mdst-ui):lang(ja),
+  :where(.mdst-ui-ja) {
+    font-family: var(--mdst-font-sans-ja);
+    --mdst-font-text: var(--mdst-font-sans-ja);
+    --mdst-font-ui: var(--mdst-font-sans-ja);
+    line-height: var(--mdst-line-height-ja);
+    letter-spacing: var(--mdst-letter-spacing-ja);
+    /* Kinsoku shori: keep 。、）etc. from starting a line and （ etc.
+       from ending one, following JIS X 4051 line-breaking rules as
+       implemented by the browser. */
+    line-break: strict;
+    word-break: normal;
+    overflow-wrap: break-word;
+    /* Automatic spacing between Japanese and Latin/digit runs
+       (so-called "Shirotsume / text-autospace"). Ignored by browsers
+       that do not support it yet. */
+    text-autospace: normal;
+    /* Proportional metrics collapse the built-in side bearings of
+       full-width punctuation (、。・「」) so punctuation does not leave
+       gaping holes in a sentence. */
+    font-feature-settings: "palt";
+  }
+
+  /* Latin runs inside Japanese text go back to tight Latin spacing. */
+  :where(.mdst-ui):lang(ja) :lang(en),
+  :where(.mdst-ui-ja) :lang(en) {
+    letter-spacing: normal;
+    font-feature-settings: normal;
+  }
+
+  /* ---- Headings ------------------------------------------------------- */
+  :where(.mdst-ui):lang(ja) :where(h1, h2, h3, h4, h5, h6),
+  :where(.mdst-ui-ja) :where(h1, h2, h3, h4, h5, h6) {
+    line-height: var(--mdst-line-height-heading-ja);
+    letter-spacing: 0.03em;
+    font-feature-settings: "palt";
+  }
+
+  /* ---- Body copy ------------------------------------------------------ */
+  :where(.mdst-ui):lang(ja) p,
+  :where(.mdst-ui-ja) p {
+    line-height: var(--mdst-line-height-ja);
+  }
+
+  /* Opt-in justified prose (common on Japanese article / corporate
+     sites). Usage: <article class="mdst-justify"> */
+  .mdst-justify {
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+
+  /* ---- Emphasis: Japanese fonts have no real italic ------------------ */
+  /* Synthesised oblique Japanese looks broken, so <em> in Japanese is
+     rendered upright and strong instead. Use .mdst-bouten when you want
+     the traditional dot emphasis (傍点). */
+  :where(.mdst-ui):lang(ja) :where(em, i, cite, dfn, address),
+  :where(.mdst-ui-ja) :where(em, i, cite, dfn, address) {
+    font-style: normal;
+  }
+  :where(.mdst-ui):lang(ja) em,
+  :where(.mdst-ui-ja) em {
+    font-weight: 600;
+  }
+  .mdst-bouten {
+    text-emphasis-style: filled dot;
+    -webkit-text-emphasis-style: filled dot;
+    text-emphasis-position: over right;
+  }
+  .mdst-bouten--sesame {
+    text-emphasis-style: filled sesame;
+    -webkit-text-emphasis-style: filled sesame;
+    text-emphasis-position: over right;
+  }
+
+  /* ---- Ruby / furigana ------------------------------------------------- */
+  :where(.mdst-ui) ruby rt,
+  .mdst-ruby rt {
+    font-size: 0.5em;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    font-weight: 400;
+  }
+  :where(.mdst-ui) ruby rp {
+    font-size: 0.5em;
+  }
+
+  /* ---- Vertical writing (tategaki) ------------------------------------ */
+  .mdst-tategaki {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    line-height: var(--mdst-line-height-ja);
+    letter-spacing: var(--mdst-letter-spacing-ja);
+    line-break: strict;
+  }
+  .mdst-tategaki--upright {
+    text-orientation: upright;
+  }
+  /* Latin words / numbers inside vertical text read sideways by
+     default; wrap digits you want upright in this class (or use
+     <span class="mdst-tatechuyoko">12</span> for 1–2 digit runs). */
+  .mdst-tatechuyoko {
+    text-combine-upright: all;
+  }
+
+  /* ---- Serif prose ----------------------------------------------------- */
+  .mdst-serif {
+    font-family: var(--mdst-font-serif-ja);
+    --mdst-font-text: var(--mdst-font-serif-ja);
+  }
+
+  /* ---- Numbers and punctuation helpers -------------------------------- */
+  .mdst-tnum { font-variant-numeric: tabular-nums; }
+  .mdst-palt { font-feature-settings: "palt"; }
+  .mdst-no-palt { font-feature-settings: "palt" 0; }
+  /* Keep a phrase / price / date from breaking across lines. */
+  .mdst-nowrap { white-space: nowrap; }
+  /* A single manual phrase unit: preferred over sprinkling <wbr>. */
+  .mdst-phrase { display: inline-block; }
+
+  /* ---- Japanese list markers ------------------------------------------ */
+  .mdst-list--katakana { list-style-type: katakana; }
+  .mdst-list--katakana-iroha { list-style-type: katakana-iroha; }
+  .mdst-list--hiragana { list-style-type: hiragana; }
+  .mdst-list--formal { list-style-type: japanese-formal; }
+  .mdst-list--informal { list-style-type: japanese-informal; }
+
+  /* ---- Forms ------------------------------------------------------------ */
+  /* 16px or larger input text stops iOS Safari from auto-zooming on
+     focus — a frequent problem on Japanese mobile sites. */
+  :where(.mdst-ui):lang(ja) :where(input, select, textarea),
+  :where(.mdst-ui-ja) :where(input, select, textarea) {
+    font-size: max(1rem, 16px);
+  }
+  /* Postal-code / phone style fields: digits should line up. */
+  .mdst-input--digits {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+  }
+
+  /* ---- Tables ----------------------------------------------------------- */
+  :where(.mdst-ui):lang(ja) :where(th, td),
+  :where(.mdst-ui-ja) :where(th, td) {
+    line-height: 1.7;
+    word-break: normal;
+    line-break: strict;
+  }
+
+  /* ---- Blockquote: Japanese quotation presentation --------------------- */
+  :where(.mdst-ui):lang(ja) blockquote,
+  :where(.mdst-ui-ja) blockquote {
+    line-height: var(--mdst-line-height-ja);
   }
 }
 

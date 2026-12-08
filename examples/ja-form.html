@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>日本語のフォーム | modest-ui-ja 実例</title>
+    <meta name="description" content="modest-ui-ja で組んだ日本語フォーム。ふりがな、郵便番号、電話番号など日本特有の入力項目の例。" />
+    <link rel="stylesheet" href="../dist/modest-ui.css" />
+    <style>body{margin:0} main{max-width:44rem;margin:0 auto;padding:var(--mdst-space-lg)} </style>
+  </head>
+  <body class="mdst-ui">
+    <main>
+      <p><a href="../pages/examples.html">実例一覧へ戻る</a></p>
+      <h1>会員登録</h1>
+      <p>必須項目を入力して「登録する」を押してください。確認メールをお送りします。</p>
+      <form class="mdst-form" action="#" method="post">
+        <p><label>お名前（漢字） <input type="text" name="name" autocomplete="name" placeholder="山田 太郎" required /></label></p>
+        <p><label>ふりがな <input type="text" name="kana" autocomplete="off" placeholder="やまだ たろう" required /></label>
+          <small>ひらがなで入力してください。</small></p>
+        <p><label>メールアドレス <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="taro@example.jp" required /></label></p>
+        <p><label>郵便番号 <input class="mdst-input--digits" type="text" name="zip" inputmode="numeric" autocomplete="postal-code" placeholder="100-0001" pattern="[0-9]{3}-[0-9]{4}" /></label>
+          <small>ハイフン付きの7桁で入力してください。</small></p>
+        <p><label>都道府県
+          <select name="pref" autocomplete="address-level1"><option>東京都</option><option>茨城県</option><option>大阪府</option><option>福岡県</option></select></label></p>
+        <p><label>住所 <input type="text" name="addr" autocomplete="street-address" placeholder="千代田区千代田1-1" /></label></p>
+        <p><label>電話番号 <input class="mdst-input--digits" type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="090-0000-0000" /></label></p>
+        <p><label>お問い合わせ内容 <textarea name="body" rows="5" placeholder="ご用件をお書きください"></textarea></label></p>
+        <p><label><input type="checkbox" required /> 利用規約と個人情報の取り扱いに同意します</label></p>
+        <p><button type="submit" class="mdst-button mdst-button--solid">登録する</button>
+           <button type="reset" class="mdst-button mdst-button--borderless">入力を消す</button></p>
+      </form>
+    </main>
+  </body>
+</html>

@@ -2,7 +2,7 @@ export default {
   title: "Button",
   className: ".mdst-button",
   keywords: ["btn", "cta", "action"],
-  description: "Button with solid and borderless variants, any tone (`.mdst-danger` and friends), toggle and disabled states, and three sizes. Variants are just variables, so you can make your own.",
+  description: "ボタン。実線・枠なしの違い、危険などのトーン、切替・無効状態、3サイズに対応。違いは変数だけで作れる。",
   // Kept working until 3.0, left out of llms.txt; use the tone classes
   deprecated: [".mdst-button--danger"],
 };

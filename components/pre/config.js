@@ -2,6 +2,5 @@ export default {
   title: "Pre",
   className: ".mdst-pre",
   keywords: ["code block", "preformatted"],
-  description:
-    "Preformatted code block component for displaying multi-line code.",
+  description: "整形済みテキスト。コードブロックなど、改行と空白を保つ表示。",
 };

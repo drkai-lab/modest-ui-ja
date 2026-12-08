@@ -2,6 +2,5 @@ export default {
   title: "Tooltip",
   className: ".mdst-tooltip",
   keywords: ["hint"],
-  description:
-    "Tooltip component using the native Popover API and CSS anchor positioning.",
+  description: "ツールチップ。補足を小さく浮かせて見せる表示。",
 };

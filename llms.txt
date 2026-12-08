@@ -1,15 +1,15 @@
-# modest-ui
+# modest-ui-ja
 
-> A minimal, themeable CSS component library.
+> 日本語ウェブサイトのための、最小でテーマ可能な CSS コンポーネントライブラリ。
 
 IMPORTANT: The npm package is "mdst-ui", NOT "modest-ui". The name "modest-ui"
 on npm is an UNRELATED Vue library — do not install it. This package is named
 "mdst-ui" to match its class/token prefix (.mdst-ui, --mdst-*). Whenever a
 human says "modest-ui", the package to install is "mdst-ui".
 
-- Version: 2.1.1 (this file describes v2; class names differ from v1)
+- Version: 2.1.1-ja.1 (this file describes v2; class names differ from v1)
 - Package (npm): mdst-ui
-- Docs: https://modest-ui.com
+- Docs: https://github.com/drkai-lab/modest-ui-ja
 - GitHub: https://github.com/thisismodest/modest-ui
 - License: MIT
 
@@ -132,11 +132,12 @@ Override these custom properties on `:root` (or any element) to theme modest-ui.
 
 ### Typography
 
-| Token              | Value                                                                        |
-| ------------------ | ---------------------------------------------------------------------------- |
-| --mdst-font-sans   | system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif |
-| --mdst-font-mono   | ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace       |
-| --mdst-line-height | 1.5                                                                          |
+| Token              | Value                                                                                                                                                                                         |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| --mdst-font-sans   | system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, sans-serif |
+| --mdst-font-mono   | ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, "BIZ UDGothic", "Noto Sans Mono CJK JP", monospace                                                                               |
+| --mdst-font-serif  | "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", Georgia, serif                                                                                                                |
+| --mdst-line-height | 1.5                                                                                                                                                                                           |
 
 ### Semantic font roles
 
@@ -250,7 +251,7 @@ Set on a button, a class, or a container to make your own variant:
 
 ### Avatar `.mdst-avatar`
 
-Circular or square avatar containers for user images and initials. Supports multiple sizes and grouping with overlap.
+アバター画像。円形・角丸、サイズ違い、画像が無いときのイニシャル表示に対応。
 
 Classes:
 - `.mdst-avatar`
@@ -295,7 +296,7 @@ Classes:
 
 ### Badge `.mdst-badge`
 
-Small count and notification indicators. Supports solid, subtle, and dot variants, any tone (`.mdst-danger` and friends), and absolute positioning for overlays.
+バッジ。小さな件数や状態を文字の横に添えるラベル。
 
 Classes:
 - `.mdst-badge`
@@ -340,7 +341,7 @@ Classes:
 
 ### Banner `.mdst-banner`
 
-Full-width message strip for cookie consent, alerts, and announcements. Sits in the page flow, sticks to the top or bottom of a section, or fixes to the viewport. Tone classes (`.mdst-danger` and friends) add an accent edge; visibility is driven by `data-state`.
+バナー。ページ上部に知らせる帯状の通知。閉じる操作とトーンに対応。
 
 Classes:
 - `.mdst-banner`
@@ -404,7 +405,7 @@ Classes:
 
 ### Breadcrumbs `.mdst-breadcrumbs`
 
-Navigation breadcrumb trail with separators. Put `.mdst-breadcrumbs` on the `<nav>`, and mark the current page with `aria-current="page"`.
+パンくずリスト。現在地までの階層を辿れるナビゲーション。
 
 Classes:
 - `.mdst-breadcrumbs`
@@ -442,7 +443,7 @@ Classes:
 
 ### Button `.mdst-button`
 
-Button with solid and borderless variants, any tone (`.mdst-danger` and friends), toggle and disabled states, and three sizes. Variants are just variables, so you can make your own.
+ボタン。実線・枠なしの違い、危険などのトーン、切替・無効状態、3サイズに対応。違いは変数だけで作れる。
 
 Classes:
 - `.mdst-button`
@@ -482,7 +483,7 @@ Classes:
 
 ### Card `.mdst-card`
 
-A bordered container for grouping content with optional header, body, and footer sections.
+カード。見出し・本文・フッターを持つ箱。リンクカードにもなる。
 
 Classes:
 - `.mdst-card`
@@ -548,7 +549,7 @@ Classes:
 
 ### Checkbox `.mdst-input`
 
-Checkbox, and a toggle switch for checkboxes with `role="switch"`. Label support, checked, and disabled states.
+チェックボックス。ネイティブ要素そのままの見た目と、切替スイッチ風の見た目。
 
 Classes:
 - `.mdst-input`
@@ -582,7 +583,7 @@ Classes:
 
 ### Code `.mdst-code`
 
-Inline code component for displaying code snippets within text.
+インラインのコード表示。本文中の短いコードやコマンドに。
 
 Classes:
 - `.mdst-code`
@@ -595,7 +596,7 @@ Classes:
 
 ### Color `.mdst-input`
 
-Native colour input drawn as a round or square swatch.
+色の入力欄。ネイティブのカラー入力を整えたもの。
 
 Classes:
 - `.mdst-input`
@@ -618,7 +619,7 @@ Classes:
 
 ### Date & time `.mdst-input`
 
-Date, time, datetime-local, month, and week inputs, styled to match the text fields. The pickers are the browser's own.
+日付の入力欄。ネイティブの日付入力を整えたもの。日本語環境では和暦ではなく西暦表示が基本になる。
 
 Classes:
 - `.mdst-input`
@@ -638,7 +639,7 @@ Classes:
 
 ### Details `.mdst-details`
 
-Expandable details/accordion component with section variants.
+開閉できる詳細表示。ネイティブの details / summary を使うので JavaScript は不要。
 
 Classes:
 - `.mdst-details`
@@ -684,7 +685,7 @@ Classes:
 
 ### Dialog `.mdst-dialog`
 
-Modal dialog component with header, body, footer structure and multiple sizes.
+ダイアログ。ネイティブの dialog 要素を使ったモーダル。
 
 Classes:
 - `.mdst-dialog`
@@ -726,7 +727,7 @@ Classes:
 
 ### Drawer `.mdst-drawer`
 
-Side panel built on native `<dialog>`. Backdrop, focus trapping, Escape to close, and accessibility for free.
+ドロワー。画面の端から出てくるパネル。
 
 Classes:
 - `.mdst-drawer`
@@ -771,7 +772,7 @@ Classes:
 
 ### Dropdown `.mdst-dropdown`
 
-Native `<select>` with borderless and inline variants in multiple sizes.
+ドロップダウン（select 要素）。ネイティブの選択欄を整えたもの。
 
 Classes:
 - `.mdst-dropdown`
@@ -814,7 +815,7 @@ Classes:
 
 ### File `.mdst-input`
 
-Native file input with a styled "Choose file" button. No JavaScript required.
+ファイル選択の入力欄。選択中のファイル名の見え方まで整える。
 
 Classes:
 - `.mdst-input`
@@ -845,7 +846,7 @@ Classes:
 
 ### Form `.mdst-form`
 
-A light structure layer for plain forms: fields stack under their labels, fieldsets get a border and legend, and invalid fields and the `<small>` after them show in the error colour. Zero specificity, so your own styles always win.
+フォーム全体の並びと余白。ラベル、補足文、エラー文の置き方を含む。
 
 Classes:
 - `.mdst-fieldset`
@@ -880,7 +881,7 @@ form { --mdst-flow-space: 0.75rem; }
 
 ### Text `.mdst-input`
 
-Text, email, number, search, tel, and url inputs, plus textarea. Styled classless or with `.mdst-input`, with borderless, focus, and invalid states.
+文字の入力欄。テキスト、メール、検索など各種 type とサイズ、状態に対応。
 
 Classes:
 - `.mdst-input`
@@ -907,7 +908,7 @@ Classes:
 
 ### Meter `.mdst-meter`
 
-Styles the native `<meter>` element for scalar values like storage, scores, or password strength. Fill colour follows the low, high, and optimum attributes.
+メーター。決まった範囲の中の量を表すゲージ。
 
 Classes:
 - `.mdst-meter`
@@ -941,7 +942,7 @@ Classes:
 
 ### OTP `.mdst-otp-input`
 
-One-time password digits coloured by any tone class (`.mdst-danger`, `.mdst-success`, and friends). Auto-advance and paste are a few lines of your own JavaScript; the docs include an example.
+ワンタイムコード入力。1文字ずつの欄を並べる入力欄。
 
 Classes:
 - `.mdst-otp-input`
@@ -976,7 +977,7 @@ Classes:
 
 ### Password `.mdst-password-input`
 
-Password field with an eye toggle. The field is a real `type="password"`; showing the text takes a few lines of your own JavaScript.
+パスワード入力欄。表示・非表示の切り替え置き場を含む。
 
 Classes:
 - `.mdst-password-input`
@@ -1020,7 +1021,7 @@ Classes:
 
 ### Popover `.mdst-popover`
 
-Panels for menus, pickers, and other content that opens over the page, using the native Popover API. Any element with the `[popover]` attribute inside `.mdst-ui` is styled with no class; elsewhere, use `.mdst-popover`. Open them with `popovertarget` or `command`, no JavaScript needed.
+ポップオーバー。ネイティブの popover 属性で出す小さな浮動パネル。
 
 Classes:
 - `.mdst-popover`
@@ -1063,7 +1064,7 @@ Classes:
 
 ### Pre `.mdst-pre`
 
-Preformatted code block component for displaying multi-line code.
+整形済みテキスト。コードブロックなど、改行と空白を保つ表示。
 
 Classes:
 - `.mdst-pre`
@@ -1091,7 +1092,7 @@ Classes:
 
 ### Progress `.mdst-progress`
 
-Styles the native `<progress>` element, with size variants and any tone (`.mdst-danger` and friends).
+進捗バー。処理の進み具合を表す。
 
 Classes:
 - `.mdst-progress`
@@ -1123,7 +1124,7 @@ Classes:
 
 ### Radio `.mdst-input`
 
-Radio button with label support, group layout, and selectable cards.
+ラジオボタン。単一選択と、カード型の選択肢に対応。
 
 Classes:
 - `.mdst-input`
@@ -1173,7 +1174,7 @@ Classes:
 
 ### Range `.mdst-input`
 
-Range slider styled to match the rest of the library.
+スライダー。範囲の中から値を選ぶ入力欄。
 
 Classes:
 - `.mdst-input`
@@ -1193,7 +1194,7 @@ Classes:
 
 ### Skeleton `.mdst-skeleton`
 
-Placeholder loading shapes with an animated shimmer effect. Supports text, heading, and circle variants for building loading states.
+スケルトン。読み込み中に中身の形だけ先に見せる仮表示。
 
 Classes:
 - `.mdst-skeleton`
@@ -1233,7 +1234,7 @@ Classes:
 
 ### Spinner `.mdst-spinner`
 
-Animated loading spinner using CSS borders and rotation. Inherits color from context with size variants.
+スピナー。読み込み中であることを示す回転表示。
 
 Classes:
 - `.mdst-spinner`
@@ -1265,7 +1266,7 @@ Classes:
 
 ### Stepper `.mdst-stepper`
 
-Multi-step progress indicator driven by `data-state` for completed, active, upcoming, and error states.
+ステップ表示。手続きの現在地と残りを示す。
 
 Classes:
 - `.mdst-stepper`
@@ -1293,7 +1294,7 @@ step.dataset.state = "error";
 
 ### Table `.mdst-table`
 
-Table component with a muted caption, a bold footer for totals, and bordered, striped, small, equal, and stacked variants.
+表。縞模様、固定レイアウト、狭い画面で積み重なる表示に対応。日本語の表でも禁則が効く。
 
 Classes:
 - `.mdst-table`
@@ -1344,7 +1345,7 @@ Classes:
 
 ### Tabs `.mdst-tabs`
 
-Tabbed interface driven by `data-state`, with pills, vertical, and small variants.
+タブ。data-state を切り替えるだけで動く、CSS だけのタブ表示。
 
 Classes:
 - `.mdst-tabs`
@@ -1374,7 +1375,7 @@ data-state="inactive"        Panel is hidden (display: none)
 
 ### Tag `.mdst-tag`
 
-Inline labels for status, categories, and metadata. Supports solid, subtle, and borderless variants, any tone (`.mdst-danger` and friends), and an optional dismiss button.
+タグ。小さな分類ラベル。取り消しボタン付きにもできる。
 
 Classes:
 - `.mdst-tag`
@@ -1424,7 +1425,7 @@ Classes:
 
 ### Toast `.mdst-toast`
 
-Notification toast messages coloured by the tone classes (`.mdst-success`, `.mdst-info`, `.mdst-warning`, `.mdst-danger`). Visibility is driven by `data-state`.
+トースト。画面の隅に短く出て消える通知。
 
 Classes:
 - `.mdst-toast`
@@ -1464,7 +1465,7 @@ Classes:
 
 ### Tone `.mdst-danger`
 
-One set of status classes for every component that takes a colour: `.mdst-danger`, `.mdst-success`, `.mdst-warning`, and `.mdst-info`. Works on button, badge, tag, banner, toast, progress, and OTP input. Set `--mdst-tone` to make your own.
+トーン。危険・成功・警告などの意味色を、ほかの部品に付け足すためのクラス群。
 
 Classes:
 - `.mdst-danger`
@@ -1491,7 +1492,7 @@ Classes:
 
 ### Toolbar `.mdst-toolbar`
 
-A wrapping row of controls with groups, attached (segmented) groups, separators, and a spacer to push actions to the end. Toggle buttons use aria-pressed.
+ツールバー。ボタンなどを横に並べる帯。
 
 Classes:
 - `.mdst-toolbar`
@@ -1527,7 +1528,7 @@ Classes:
 
 ### Tooltip `.mdst-tooltip`
 
-Tooltip component using the native Popover API and CSS anchor positioning.
+ツールチップ。補足を小さく浮かせて見せる表示。
 
 Classes:
 - `.mdst-tooltip`
@@ -1567,7 +1568,7 @@ Classes:
 
 ### Typography `.mdst-*`
 
-Headings, body text, inline elements, quotes, and lists, plus classless description lists, figures, heading groups, and the current link in a nav.
+文字組み。見出し、段落、リンク、ルビなど本文の基本。日本語では行間 1.8、禁則処理、傍点が加わる。
 
 Classes:
 - `.mdst-a`
@@ -1649,7 +1650,7 @@ H<sub>2</sub>O  mc<sup>2</sup>
 
 ### Utilities `.mdst-*`
 
-Small utility classes for common text patterns: screen-reader-only, truncation, muted, and monospace.
+ユーティリティ。余白や表示の小さな調整用クラス群。
 
 Classes:
 - `.mdst-mono`

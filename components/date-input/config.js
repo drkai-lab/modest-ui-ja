@@ -3,5 +3,5 @@ export default {
   className: ".mdst-input",
   keywords: ["calendar", "date picker", "time"],
   group: "Input",
-  description: "Date, time, datetime-local, month, and week inputs, styled to match the text fields. The pickers are the browser's own.",
+  description: "日付の入力欄。ネイティブの日付入力を整えたもの。日本語環境では和暦ではなく西暦表示が基本になる。",
 };

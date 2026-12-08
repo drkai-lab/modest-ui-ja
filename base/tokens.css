@@ -22,8 +22,9 @@
        you set it, e.g. --mdst-color-info: #2563eb; */
 
     /* Typography */
-    --mdst-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --mdst-font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    --mdst-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, sans-serif;
+    --mdst-font-mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", Menlo, "BIZ UDGothic", "Noto Sans Mono CJK JP", monospace;
+    --mdst-font-serif: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", Georgia, serif;
     --mdst-line-height: 1.5;
 
     /* Semantic font roles — text is the reading face (prose inherits it from

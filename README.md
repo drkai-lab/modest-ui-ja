@@ -1,376 +1,95 @@
-# modest-ui
+# modest-ui-ja
 
-A minimal, themeable CSS component library. Black and white by default.
+日本語ウェブサイトのための [modest-ui](https://github.com/thisismodest/modest-ui) フォークです。
 
-> **The npm package is [`mdst-ui`](https://www.npmjs.com/package/mdst-ui), not `modest-ui`.**
-> The name `modest-ui` on npm is an **unrelated Vue library** — do not install it.
-> This package is named `mdst-ui` to match its class/token prefix (`.mdst-ui`, `--mdst-*`),
-> so the package name and the CSS you write line up. The project, docs, and repo are named **modest-ui**.
->
-> ```sh
-> npm install mdst-ui
-> ```
+> **npm パッケージ名は `mdst-ui-ja` です**（公開予定）。
+> 上流の npm パッケージは `mdst-ui` で、このフォークもその命名に合わせています。
+> リポジトリ名・プロジェクト名は **modest-ui-ja** です。今すぐ使う場合は下の CDN（GitHub 経由）を使ってください。
 
-modest-ui built on the idea that the web can now do more than we give it credit for. Heavy UI libraries solved real problems, but we forget how much browsers had quietly caught up.
-HTML and CSS natively gives us a lot (accessibility, device-native interactions, better performance). Build with the grain of the web and a lot comes for free.
+modest-ui は、素の HTML にクラスをほぼ付けなくても見た目が整う、小さな CSS ライブラリです。ボタンも入力欄も表も、`<body class="mdst-ui">` と書くだけで整います。JavaScript はありません。
 
-Use it when you don’t need the overhead. Reach for something else when you do.
-modest-ui styles native HTML elements automatically. Add one class to `<body>`, and buttons, inputs, tables, and details elements are styled instantly (no classes needed). When you need variants, add a modifier class. When you want a theme, override a few CSS custom properties.
+ただ、そのままでは日本語の文字組みで惜しいところがありました。フォントの指定が欧文中心で、行間は英語の本文向け、句読点の禁則やルビの扱いもありません。modest-ui-ja はそこを日本語向けに直したフォークです。上流の部品やクラス名はそのまま使えます。
 
----
+## 上流との違い
 
-## Who this is for
+日本語の調整はすべて `base/ja.css` の1ファイルにまとめてあり、`<html lang="ja">` のページ、または `.mdst-ui-ja` を付けた範囲にだけ効きます。英語のページに読み込んでも英語の表示は変わりません。
 
-- **Developers who want styled HTML** without learning a new class vocabulary
-- **Teams building internal tools, admin panels, or prototypes** who need "good enough" defaults fast
-- **Anyone who wants a CSS baseline** that doesn't fight their own styles
-- **Developers who value semantic HTML and accessibility** — modest-ui uses native elements like `<dialog>`, `<details>`, and `<progress>`
-- **Projects that don't want or need JavaScript** for UI components
+- フォント: ヒラギノ角ゴ → BIZ UDゴシック → 游ゴシック → Noto Sans JP の順。明朝用のスタック（`.mdst-serif`）も用意しました
+- 行間: 本文 1.8、見出し 1.5。文字間は 0.02em
+- 禁則処理: `line-break: strict` で、句読点や閉じ括弧が行頭に来ないようにします
+- 括弧や句読点の隙間: `"palt"` で詰め、和文と英数字の間は `text-autospace` に対応します
+- 強調: 日本語に斜体はないので、`em` は太字に。傍点は `.mdst-bouten`
+- ルビ: `ruby / rt` の大きさと行間を固定し、本文の行間を崩しません
+- 縦書き: `.mdst-tategaki`、数字の縦中横は `.mdst-tatechuyoko`
+- フォーム: 日本語範囲の入力欄は 16px 以上にして iPhone の自動拡大を防ぎます。郵便番号などの数字欄用に `.mdst-input--digits` があります
+- 一覧の記号: かたかな、いろは、ひらがな、漢数字のリストマーカー用クラス
 
-## Who this is NOT for
+詳しい設計判断は [docs/JAPANESE.md](docs/JAPANESE.md) にまとめました。
 
-- **If you need a full design system** with comprehensive layout utilities, you'll want Tailwind or similar
-- **If you need complex interactive components** with built-in JavaScript (carousels, rich data tables, etc.), consider a framework-specific library
-- **If you need pixel-perfect design specification adherence** — modest-ui's minimalism may feel too sparse
-- **If you need IE11 support** — modest-ui uses modern CSS features (nesting, `:where()`, `color-mix()`)
-
----
-
-## Quick Start
-
-Add the stylesheet and put `.mdst-ui` on the body. That's it.
+## 使い方
 
 ```html
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@2/dist/modest-ui.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/drkai-lab/modest-ui-ja@main/dist/modest-ui.min.css" />
   </head>
   <body class="mdst-ui">
-    <h1>Hello world</h1>
-    <p>This paragraph is styled automatically.</p>
-    <button>Click me</button>
-    <input type="text" placeholder="Type here" />
+    <h1>こんにちは</h1>
+    <p>素の HTML が、そのまま日本語の文字組みで整います。</p>
+    <button>登録する</button>
+    <input type="text" placeholder="お名前" />
   </body>
 </html>
 ```
 
-Every native element — buttons, inputs, tables, details, typography — is styled out of the box. No classes needed.
+ポイントは `lang="ja"` です。これが日本語向け調整の入口になっています。
 
-## Add classes when you need variants
-
-The classless defaults cover the base appearance. When you need a variant, add a modifier class. It overrides the default automatically.
-
-```html
-<!-- Classless — just works -->
-<button>Save</button>
-<table>
-  ...
-</table>
-<details>...</details>
-
-<!-- With variants — opt-in -->
-<button class="mdst-button--borderless">Cancel</button>
-<button class="mdst-button--solid">Delete</button>
-<table class="mdst-table--striped">
-  ...
-</table>
-<details class="mdst-details--sm">...</details>
-```
-
-You can also use the full class-based API directly — `.mdst-button`, `.mdst-input`, `.mdst-table` — all the explicit classes still work exactly as before. Classes always win over the classless defaults, so there's never a specificity conflict.
-
-## How it works
-
-**Classless layer** — Bare elements inside `.mdst-ui` are styled using `:where()`, which keeps specificity at zero. Every native `<button>`, `<input>`, `<table>`, etc. gets a styled baseline for free.
-
-**Class layer** — Component classes like `.mdst-button` and `.mdst-input` have normal specificity, so they always override the classless defaults when applied.
-
-**Variant classes** — Modifiers like `.mdst-button--borderless` work directly on bare elements inside `.mdst-ui`. No need to pair them with the base class.
-
-### Scoped and safe
-
-Unlike classless frameworks that style every element on the page globally, modest-ui is scoped to `.mdst-ui`. Third-party widgets, embedded content, and anything outside the scope are unaffected.
-
-### Works with swapped-in HTML
-
-It's plain CSS with nothing to initialise, so HTML swapped in by htmx, Turbo, Alpine, or your framework is styled as soon as it lands.
-
-### Your CSS always wins
-
-All of modest-ui lives in a [cascade layer](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer) called `mdst-ui`. Any CSS you write outside a layer beats it, whatever the selector or load order, so a single class is enough to restyle anything:
-
-```css
-.my-button { border-radius: 999px; } /* wins over .mdst-button and its variants */
-```
-
-If you use layers yourself (Tailwind v4 does), set where modest-ui sits with one line:
-
-```css
-@layer reset, mdst-ui, utilities;
-```
-
-Every file layers itself, so this works the same for the bundle, `index.css`, or individual component files.
-
-One thing to know: blanket element resets in your own CSS also win. A rule like `button { color: inherit; background: transparent }` (Tailwind's preflight has one) will override modest-ui's button colours. Put resets like that in a layer before `mdst-ui`:
-
-```html
-<!-- Declare the order before modest-ui loads: the first declaration wins -->
-<style>
-  @layer reset, mdst-ui;
-</style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@2/dist/modest-ui.min.css" />
-<style>
-  @layer reset {
-    /* your reset */
-  }
-</style>
-```
-
-The modest-ui docs site and examples do exactly this.
-
----
-
-## Installation
-
-### CDN (recommended)
+上流の CSS をすでに使っていて、日本語の調整だけ足したい場合は `ja.css` を後から読み込んでください。
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdst-ui@2/dist/modest-ui.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/drkai-lab/modest-ui-ja@main/ja.css" />
 ```
 
-`@2` gets the latest 2.x release. v2 renamed classes, so projects on v1 should stay on `@1` until they migrate (see [CHANGELOG.md](CHANGELOG.md)).
+### テーマ
 
-### npm
-
-```bash
-npm install mdst-ui
-```
-
-Then import in CSS:
-
-```css
-@import "mdst-ui/dist/modest-ui.css";
-```
-
-### Cherry-pick components
-
-Each file puts itself in the `mdst-ui` layer, so no `layer()` syntax is needed.
-
-```css
-/* Always include tokens first */
-@import "mdst-ui/base/tokens.css";
-
-/* Then pick what you need */
-@import "mdst-ui/components/button/button.css";
-@import "mdst-ui/components/input/input.css";
-```
-
----
-
-## Documentation
-
-View the component documentation and examples at [modest-ui.com](https://modest-ui.com/)
-
----
-
-## Theming
-
-Override CSS custom properties to create your own theme:
+色や角丸は上流と同じ CSS 変数で変えられます。日本語側の値も変数です。
 
 ```css
 :root {
-  --mdst-color-fg: #000;
-  --mdst-color-bg: #fff;
-  --mdst-color-border: #000;
-  --mdst-color-muted: #666;
-  --mdst-color-subtle: #f5f5f5;
-  --mdst-color-focus: #000;
-  --mdst-color-danger: #dc2626;
-  --mdst-color-success: #15803d;
-  --mdst-radius: 0;
-  --mdst-border-width: 0.0625em;
+  --mdst-line-height-ja: 1.9;        /* 本文の行間をもう少し広く */
+  --mdst-font-text: var(--mdst-font-serif-ja); /* 本文を明朝に */
 }
 ```
 
-`--mdst-color-subtle` is the light fill behind skeletons, progress and meter tracks, code, and table lines. By default it's mixed from your text and background colours, so you only need to set it to change it. If you do, keep it visibly different from `--mdst-color-bg`, or those parts disappear.
+### 日本語の実例
 
-Use the [Theme Playground](https://modest-ui.com/theme/) to experiment with different themes.
+- [日本語の記事](examples/ja-article.html) — ルビ、傍点、縦書きの引用
+- [日本語のフォーム](examples/ja-form.html) — ふりがな、郵便番号、電話番号
+- [日本語のランディングページ](examples/ja-landing.html) — 製品紹介と料金表
 
-### Dark mode
+## 開発
 
-Dark mode is opt-in, so a site never changes colour on a visitor's machine
-unless you ask it to. It uses the standard `color-scheme` property:
-
-```css
-:root { color-scheme: light dark; } /* follow the visitor's system */
-:root { color-scheme: dark; }       /* always dark */
+```bash
+npm run dev   # ビルドして http://localhost:8000 でドキュメントサイトを表示
+npm run build # dist/ とサイトと llms.txt を再生成
+npm run size  # 圧縮後サイズの予算チェック
 ```
 
-Leave it out and pages stay light everywhere. If you set the colour tokens
-yourself, your values are used in both modes.
+部品の追加方法や決まりは上流の [CONVENTIONS.md](CONVENTIONS.md) の通りです。
 
-### Spacing
+## ライセンスとクレジット
 
-Inside `.mdst-ui`, the children of plain containers (the root, and unclassed
-`main`, `section`, `article`, `div`, `form`, and so on) are spaced by one token.
-It's in `em`, so headings get more room than paragraphs. Give a container a
-class or an inline `style` (for example to lay it out with grid) and its
-spacing is yours. Any margin you set wins.
+MIT License です。
 
-```css
-:root {
-  --mdst-flow-space: 1em; /* default; 0 turns it off */
-}
-```
+- 本家 modest-ui: Copyright (c) 2026 Marcus Michaels — [thisismodest/modest-ui](https://github.com/thisismodest/modest-ui)
+- このフォークの追加・変更分: Copyright (c) 2026 AppWizz Kai
 
-### Font roles
-
-Typography flows through three semantic tokens: `--mdst-font-text` (the
-reading face — prose, tables, lists inherit it from the `.mdst-ui`
-container), `--mdst-font-ui` (the interface face — buttons, inputs, badges),
-and `--mdst-font-mono` (code). Both text and ui default to the
-`--mdst-font-sans` stack.
-
-Retheme prose without touching components — serif blog, sans buttons,
-one token:
-
-```css
-:root {
-  --mdst-font-text: Charter, Georgia, serif;
-}
-```
+日本語固有でない改善は、できるだけ本家へ返す方針です。このフォークに残すのは、日本語固有のものだけにしています。
 
 ---
 
-## Data Attribute Components
+## English summary
 
-Some components need state changes — tabs that switch, steps that advance, toasts that appear. Instead of shipping JavaScript, modest-ui styles every possible state via data attributes. You bring whatever JS you want — a framework, vanilla event listeners, or Alpine.js — and toggle `data-state`. We handle the CSS, you handle the behavior.
-
-```html
-<!-- Toggle a tab -->
-<button class="mdst-tabs__tab" data-state="active">Tab 1</button>
-<div class="mdst-tabs__panel" data-state="active">...</div>
-
-<!-- Show a toast -->
-<output class="mdst-toast mdst-success" data-state="visible">Saved.</output>
-
-<!-- Advance a stepper -->
-<div class="mdst-stepper__step" data-state="completed">...</div>
-```
-
-This keeps modest-ui dependency-free while letting you use whatever interaction model fits your project.
-
----
-
-## Development
-
-Build everything and start a local server:
-
-```bash
-npm run dev
-```
-
-Then open [http://localhost:8000](http://localhost:8000). `npm run build` alone regenerates `dist/`, `llms.txt`, and the site. `npm run size` checks the gzipped bundle against its budget.
-
-### Adding a new component
-
-1. Create a folder in `components/` with the CSS, a `config.js`, and a `preview.html`:
-
-```
-components/
-└── my-component/
-    ├── my-component.css   # wrapped in @layer mdst-ui.components { … }
-    ├── config.js          # title, className, description (required)
-    └── preview.html       # the docs page body
-```
-
-2. Add the import to `index.css`:
-
-```css
-@import "./components/my-component/my-component.css";
-```
-
-3. Build:
-
-```bash
-npm run build
-```
-
-The sidebar, docs page, and `llms.txt` entry are generated from the folder. See [CONVENTIONS.md](CONVENTIONS.md) for the rules components follow.
-
-### Releasing a new version
-
-The version in `package.json` is the single source of truth. `npm run build` carries it into the site and `llms.txt`. `dist/` and `llms.txt` are committed, and CI fails a PR if they're out of date.
-
-1. Move the `[Unreleased]` notes in `CHANGELOG.md` under the new version, then bump the version in `package.json` (without a commit or tag yet: those come once the build is in):
-
-```bash
-npm version patch --no-git-tag-version  # or minor / major
-```
-
-2. Rebuild everything:
-
-```bash
-npm run build
-```
-
-3. Commit and push:
-
-```bash
-git add -A
-git commit -m "release vX.Y.Z"
-git push origin main
-```
-
-4. Tag that commit and push the tag:
-
-```bash
-git tag vX.Y.Z
-git push origin vX.Y.Z
-```
-
-Pushing a `v*` tag does two things automatically:
-
-- **jsDelivr** resolves the tag for the `/gh/` CDN path.
-- The **Publish to npm** workflow (`.github/workflows/publish.yml`) checks the tag
-  matches `package.json` and is on `main`, builds the bundle, and runs
-  `npm publish`, releasing the new version as `mdst-ui`. It runs in the `npm`
-  environment and authenticates with npm's **trusted publishing** (OIDC), so no
-  token is stored, and provenance is generated automatically. Then it makes a
-  GitHub Release from the tag.
-
-Only the maintainer can create `v*` tags.
-
-The `/npm/` CDN path (`cdn.jsdelivr.net/npm/mdst-ui@X.Y.Z/...`) becomes
-available a few moments after the publish job finishes.
-
-## Browser Support
-
-modest-ui targets current evergreen browsers. The minimums come from CSS nesting, `:has()`, and cascade layers:
-
-| Browser | Minimum |
-| --- | --- |
-| Chrome, Edge | 120 |
-| Firefox | 121 |
-| Safari (macOS and iOS) | 17.2 |
-
-Some features degrade gracefully on browsers older than their own support:
-
-- **Dark mode** uses `light-dark()`. Without it, pages stay light.
-- **`tooltip`** and **`popover --anchored`** use CSS anchor positioning (Chrome 129, Firefox 147, Safari 26). Without it they fall back to a centred popover.
-- **`details`** content padding uses `::details-content` (Chrome 131, Firefox 143, Safari 18.4). Without it the disclosure still works, without the padding and divider.
-- **`drawer`** slides in with `@starting-style`. Without it, it appears without animating.
-- **Tone classes** (`.mdst-danger` and the rest) use `@property` so a tone doesn't pass to the elements inside (Firefox 128). In older Firefox, a button inside a danger banner turns red too.
-- **Popovers and dialogs** can be opened without JavaScript using `popovertarget` (Firefox 125) or `command`/`commandfor` (Chrome 135, Firefox 144, Safari 26.2). Where those aren't supported, open them with a line of JavaScript.
-- **Invalid fields** use `:user-invalid` alongside `aria-invalid`. Without it, only `aria-invalid` shows the error state.
-
-There is no IE11 support.
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on getting started, adding components, and submitting pull requests.
-
-## License
-
-MIT
+**modest-ui-ja** is a fork of [modest-ui](https://github.com/thisismodest/modest-ui) for Japanese websites. All upstream components and class names work unchanged. The Japanese layer (`base/ja.css`, scoped to `:lang(ja)` / `.mdst-ui-ja`) adds a Japanese font stack (Hiragino, BIZ UD, Yu Gothic, Noto Sans JP), 1.8 line-height, kinsoku line-breaking (`line-break: strict`), proportional punctuation (`"palt"`), ruby/furigana sizing, vertical writing utilities, dot emphasis (bouten) instead of synthetic italics, and 16px form controls to prevent iOS zoom. See [docs/JAPANESE.md](docs/JAPANESE.md) for the full rationale. MIT License; original work © Marcus Michaels, fork additions © AppWizz Kai.

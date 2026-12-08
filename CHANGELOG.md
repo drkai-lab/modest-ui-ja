@@ -11,6 +11,30 @@ change; adding new ones is a minor change.
 
 ## [Unreleased]
 
+## [2.1.1-ja.1] - 2026-12-08
+
+Fork of upstream 2.1.1 for Japanese websites (modest-ui-ja).
+
+### Added
+
+- `base/ja.css` (also as the drop-in `ja.css`): the Japanese layer, scoped to
+  `:lang(ja)` and `.mdst-ui-ja` — Japanese font stacks (sans, serif, mono),
+  1.8 body line-height, kinsoku line-breaking (`line-break: strict`),
+  proportional punctuation (`"palt"`), `text-autospace`, ruby sizing,
+  vertical-writing utilities (`.mdst-tategaki`, `.mdst-tatechuyoko`),
+  dot emphasis (`.mdst-bouten`), Japanese list markers, and 16px form
+  controls to prevent iOS zoom.
+- Japanese examples: article (ruby / bouten / vertical quote), registration
+  form (furigana, postal code, phone), and landing page.
+- `docs/JAPANESE.md`: design rationale and the HTML-side checklist.
+
+### Changed
+
+- Default sans/mono stacks now fall back to Japanese system fonts.
+- Documentation site is in Japanese; component descriptions are Japanese.
+- Removed the upstream site's analytics and custom domain from the fork.
+
+
 ## [2.1.1] - 2026-11-16
 
 ### Changed

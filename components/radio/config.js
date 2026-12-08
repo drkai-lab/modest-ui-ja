@@ -3,5 +3,5 @@ export default {
   className: ".mdst-input",
   keywords: ["radio button", "option", "choice"],
   group: "Input",
-  description: "Radio button with label support, group layout, and selectable cards.",
+  description: "ラジオボタン。単一選択と、カード型の選択肢に対応。",
 };

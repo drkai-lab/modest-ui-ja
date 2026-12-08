@@ -2,6 +2,5 @@ export default {
   title: "Table",
   className: ".mdst-table",
   keywords: ["data table", "grid", "rows"],
-  description:
-    "Table component with a muted caption, a bold footer for totals, and bordered, striped, small, equal, and stacked variants.",
+  description: "表。縞模様、固定レイアウト、狭い画面で積み重なる表示に対応。日本語の表でも禁則が効く。",
 };

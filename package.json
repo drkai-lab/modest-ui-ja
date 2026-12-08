@@ -1,7 +1,7 @@
 {
-  "name": "mdst-ui",
-  "version": "2.1.1",
-  "description": "Minimal, themeable CSS component library (modest-ui). Classless defaults plus an opt-in class API, scoped to .mdst-ui.",
+  "name": "mdst-ui-ja",
+  "version": "2.1.1-ja.1",
+  "description": "modest-ui の日本語ウェブサイト向けフォーク。日本語フォントスタック、禁則処理、ルビ、縦書き、傍点など日本語タイポグラフィを加えた、最小でテーマ可能な CSS コンポーネントライブラリ。 / Japanese fork of modest-ui: minimal, themeable CSS with Japanese typography (fonts, kinsoku, ruby, vertical writing).",
   "author": "Marcus Michaels",
   "license": "MIT",
   "type": "module",
@@ -25,15 +25,17 @@
     "base/reset.css",
     "components/**/*.css",
     "index.css",
-    "dist"
+    "dist",
+    "base/ja.css",
+    "ja.css"
   ],
-  "homepage": "https://modest-ui.com",
+  "homepage": "https://github.com/drkai-lab/modest-ui-ja",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thisismodest/modest-ui.git"
+    "url": "git+https://github.com/drkai-lab/modest-ui-ja.git"
   },
   "bugs": {
-    "url": "https://github.com/thisismodest/modest-ui/issues"
+    "url": "https://github.com/drkai-lab/modest-ui-ja/issues"
   },
   "scripts": {
     "dev": "npm run build && python3 -m http.server 8000 -d site",
@@ -52,7 +54,18 @@
     "mdst-ui",
     "classless",
     "themeable",
-    "design-tokens"
+    "design-tokens",
+    "japanese",
+    "japan",
+    "typography",
+    "kinsoku",
+    "ruby",
+    "furigana",
+    "vertical-writing",
+    "tategaki",
+    "noto-sans-jp",
+    "mdst-ui-ja",
+    "modest-ui-ja"
   ],
   "devDependencies": {
     "lightningcss": "^1.31.1"

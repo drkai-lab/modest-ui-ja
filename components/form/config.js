@@ -2,6 +2,5 @@ export default {
   title: "Form",
   className: ".mdst-form",
   keywords: ["fieldset", "label", "field", "validation"],
-  description:
-    "A light structure layer for plain forms: fields stack under their labels, fieldsets get a border and legend, and invalid fields and the `<small>` after them show in the error colour. Zero specificity, so your own styles always win.",
+  description: "フォーム全体の並びと余白。ラベル、補足文、エラー文の置き方を含む。",
 };
