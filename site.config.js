@@ -8,7 +8,7 @@ const pkg = JSON.parse(readFileSync(join(__dirname, "package.json"), "utf-8"));
 const version = pkg.version;
 
 export default {
-  url: "https://github.com/drkai-lab/modest-ui-ja",
+  url: "https://drkai-lab.github.io/modest-ui-ja",
   version,
   // Pinned to the major version, so copied markup gets 2.x fixes but never a
   // breaking change

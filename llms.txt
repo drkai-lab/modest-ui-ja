@@ -9,7 +9,7 @@ human says "modest-ui", the package to install is "mdst-ui".
 
 - Version: 2.1.1-ja.1 (this file describes v2; class names differ from v1)
 - Package (npm): mdst-ui
-- Docs: https://github.com/drkai-lab/modest-ui-ja
+- Docs: https://drkai-lab.github.io/modest-ui-ja
 - GitHub: https://github.com/thisismodest/modest-ui
 - License: MIT
 
